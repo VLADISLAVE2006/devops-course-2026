@@ -36,6 +36,11 @@ services:
     image: ghcr.io/google/cadvisor:v0.60.4
     network_mode: host
     cgroup: host
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18080/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     privileged: true
     command:
       - --listen_ip=127.0.0.1
